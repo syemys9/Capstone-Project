@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northwestern South American Cuisines</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        .country-scatter-container {
+            position: relative;
+            width: 95%;
+            max-width: 1200px;
+            height: 700px;
+        }
+
+        .island-btn {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .island-btn:hover {
+            transform: scale(1.08) rotate(-3deg);
+        }
+
+        .island-btn svg {
+            filter: drop-shadow(5px 10px 8px rgba(0,0,0,0.4));
+            width: 100%;
+            height: auto;
+        }
+
+        .island-btn-text {
+            position: absolute;
+            color: #4A4A4A;
+            -webkit-text-stroke: 0.5px white;
+            font-size: 2.2rem;
+            text-decoration: none;
+            text-align: center;
+            padding: 10px;
+            pointer-events: none;
+            width: 80%;
+            word-wrap: break-word;
+        }
+
+        .sa-1 { max-width: 340px; top: 15%; left: 8%; }
+        .sa-2 { max-width: 310px; top: 45%; left: 42%; }
+        .sa-3 { max-width: 350px; top: 10%; right: 8%; }
+
+        .back-btn-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            width: 100%;
+        }
+
+        .back-btn {
+            color: #EEDC82;
+            text-decoration: none;
+            font-size: 1.6rem;
+            border-bottom: 2px dashed #EEDC82;
+            padding-bottom: 3px;
+            transition: color 0.2s;
+        }
+        
+        .back-btn:hover {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        @media (max-width: 768px) {
+            .country-scatter-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                height: auto;
+                gap: 50px;
+                padding-bottom: 120px;
+            }
+            .island-btn {
+                position: relative;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                max-width: 300px !important;
+                margin: 0 !important;
+            }
+            .island-btn-text { font-size: 1.6rem; }
+            .back-btn-container { position: absolute; bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-banner">
+        <h1 class="title">Northwestern South America</h1>
+        <span class="ship-icon local-ship">🚢</span> 
+    </header>
+
+    <main class="country-scatter-container">
+        
+        <div class="island-btn sa-1">
+            <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+                <path d="M20,30 Q10,10 50,15 T120,10 T180,20 Q200,40 185,75 T120,90 T40,85 Q0,70 20,30 Z" fill="#E4E4CB" stroke="#1c1c1c" stroke-width="1.5"/>
+            </svg>
+            <a href="#" class="island-btn-text">Ecuador</a>
+        </div>
+
+        <div class="island-btn sa-2">
+            <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+                <path d="M30,20 Q10,25 15,55 T40,85 T110,80 T170,75 Q190,45 150,25 T70,15 Z" fill="#E4E4CB" stroke="#1c1c1c" stroke-width="1.5"/>
+            </svg>
+            <a href="#" class="island-btn-text">Peru</a>
+        </div>
+
+        <div class="island-btn sa-3">
+            <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+                <path d="M25,40 Q40,15 90,20 T170,30 Q195,60 160,80 T80,85 T15,70 Z" fill="#E4E4CB" stroke="#1c1c1c" stroke-width="1.5"/>
+            </svg>
+            <a href="#" class="island-btn-text">Colombia</a>
+        </div>
+
+        <div class="back-btn-container">
+            <a href="index.html" class="back-btn">← Return to the Ocean Map</a>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const ship = document.querySelector(".local-ship");
+            const countries = document.querySelectorAll(".island-btn");
+
+            countries.forEach(country => {
+                country.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    
+                    const countryName = this.querySelector(".island-btn-text").textContent;
+                    const shipRect = ship.getBoundingClientRect();
+                    const islandRect = this.getBoundingClientRect();
+
+                    const deltaX = (islandRect.left + islandRect.width / 2) - (shipRect.left + shipRect.width / 2);
+                    const deltaY = (islandRect.top + islandRect.height / 2) - (shipRect.top + shipRect.height / 2);
+
+                    anime({
+                        targets: ship,
+                        translateX: deltaX,
+                        translateY: deltaY,
+                        rotate: deltaX < 0 ? -15 : 15, 
+                        duration: 2000,               
+                        easing: 'easeInOutQuad',
+                        complete: function() {
+                            alert(`Welcome to the cuisine of ${countryName}!`);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
